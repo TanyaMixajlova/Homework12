@@ -2,14 +2,15 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Author Gogol = new Author("Николай", "Гоголь");
+        Author Chekhov = new Author("Антон", "Чехов");
+        System.out.println(Gogol.getName() + " " + Gogol.getSurname());
+        System.out.println(Chekhov.getName() + " " + Chekhov.getSurname());
+        Book Book1 = new Book("Ревизор", Gogol, 1836);
+        Book Book2 = new Book("Дама с собачкой", Chekhov, 1899);
+        System.out.println("Название книги = " + Book1.getBookName() + " Автор = " + Gogol + " Год публикации = " + Book1.getYearOfPublication());
+        System.out.println("Название книги = " + Book2.getBookName() + " Автор = " + Chekhov + " Год публикации = " + Book2.getYearOfPublication());
+        Book2.setYearOfPublication(2000);
+        System.out.println("Год изменения публикации книги " + Book2.getBookName() + " " + Book2.getYearOfPublication());
     }
 }
